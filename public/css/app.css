@@ -1,0 +1,730 @@
+/* =========================================================
+   GPS Tracker Dashboard — stylesheet
+   ========================================================= */
+
+:root {
+    --navy-900: #101a30;
+    --navy-850: #16213b;
+    --navy-800: #1d2943;
+    --navy-border: #2a3654;
+
+    --blue-600: #2f6fed;
+    --blue-500: #4c84f5;
+    --blue-100: #dde9fd;
+
+    --green-500: #19c37d;
+    --green-100: #d9f7ea;
+
+    --purple-500: #8b6cf0;
+    --purple-100: #e9e3fc;
+
+    --bg-page: #eef1f9;
+    --card-bg: #ffffff;
+
+    --text-primary: #10172a;
+    --text-secondary: #767f99;
+    --text-muted: #98a1b8;
+
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    --shadow-card: 0 4px 18px rgba(16, 23, 51, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-page);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.icon {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* ========================= APP SHELL ========================= */
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ========================= SIDEBAR ========================= */
+
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: linear-gradient(180deg, var(--navy-900) 0%, #0b1324 100%);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 24px 18px;
+    position: relative;
+    overflow: hidden;
+}
+
+.sidebar::after {
+    content: "";
+    position: absolute;
+    left: -10%;
+    bottom: -6%;
+    width: 120%;
+    height: 160px;
+    background: linear-gradient(135deg, rgba(79, 112, 199, 0.16), rgba(79, 112, 199, 0) 70%);
+    clip-path: polygon(0% 100%, 20% 45%, 38% 70%, 55% 20%, 72% 60%, 100% 30%, 100% 100%);
+    pointer-events: none;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 10px 26px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--blue-600);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.brand-icon .icon {
+    width: 20px;
+    height: 20px;
+    stroke: #fff;
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.brand-text strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.brand-text span {
+    font-size: 12px;
+    color: #9aa6c4;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: #aab3cc;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+}
+
+.nav-item.active {
+    background: var(--blue-600);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(47, 111, 237, 0.35);
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 10px 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 1;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green-500);
+    box-shadow: 0 0 0 4px rgba(25, 195, 125, 0.18);
+    flex-shrink: 0;
+}
+
+.status-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
+}
+
+.status-text strong {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.status-text span {
+    font-size: 11.5px;
+    color: #8891ac;
+}
+
+/* ========================= MAIN CONTENT ========================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 30px 34px 34px;
+}
+
+/* ---- Header ---- */
+
+.page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.page-header h1 {
+    margin: 0 0 4px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.page-header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.page-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--green-100);
+    color: #0e9e66;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+.live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green-500);
+}
+
+.icon-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+.icon-btn:hover {
+    color: var(--blue-600);
+}
+
+/* ---- Stat cards ---- */
+
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    padding: 20px 22px;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon .icon {
+    width: 24px;
+    height: 24px;
+}
+
+.stat-icon--blue { background: var(--blue-100); color: var(--blue-600); }
+.stat-icon--green { background: var(--green-100); color: var(--green-500); }
+.stat-icon--purple { background: var(--purple-100); color: var(--purple-500); }
+
+.stat-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-text strong {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+}
+
+.stat-text span {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+/* ---- Map section ---- */
+
+.map-section {
+    flex: 1;
+    display: flex;
+    min-height: 560px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+/* Device panel */
+
+.device-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 600;
+
+    width: 340px;
+    flex-shrink: 0;
+    background: var(--navy-850);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.device-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--navy-border);
+}
+
+.device-panel-header .icon {
+    width: 17px;
+    height: 17px;
+    color: #9aa6c4;
+}
+
+.device-panel-header span:first-of-type {
+    flex: 1;
+}
+
+.device-panel-btn {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #c3cadf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.device-panel-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.device-panel-btn .icon {
+    width: 15px;
+    height: 15px;
+}
+
+.device-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.device-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: var(--radius-md);
+    background: var(--navy-800);
+    border: 1px solid var(--navy-border);
+}
+
+.device-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.device-icon .icon {
+    width: 18px;
+    height: 18px;
+    stroke: #fff;
+}
+
+.device-icon--blue { background: var(--blue-600); }
+.device-icon--green { background: var(--green-500); }
+
+.device-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.device-info strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.device-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--green-500);
+    font-weight: 500;
+}
+
+.device-status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green-500);
+    font-style: normal;
+}
+
+.device-time {
+    color: #8891ac;
+    font-size: 12px;
+}
+
+.device-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--navy-border);
+}
+
+.device-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    border: none;
+    background: transparent;
+    color: #8891ac;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 12px 4px;
+}
+
+.device-tab.active {
+    color: #fff;
+    background: var(--blue-600);
+}
+
+/* Map */
+
+.map-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* Hide Leaflet's default zoom control — replaced by the styled one below */
+.leaflet-control-zoom {
+    display: none;
+}
+
+.map-floating-controls {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.map-control,
+.map-control-group {
+    background: #fff;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-card);
+}
+
+.map-control {
+    width: 36px;
+    height: 36px;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+}
+
+.map-control:hover {
+    color: var(--blue-600);
+}
+
+.map-control-group {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.map-control-group .map-control {
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.map-control-group .map-control:first-child {
+    border-bottom: 1px solid #eef0f6;
+}
+
+.map-scale {
+    position: absolute;
+    left: 16px;
+    bottom: 14px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #42495c;
+}
+
+.map-scale span {
+    width: 64px;
+    height: 0;
+    border-bottom: 3px solid #42495c;
+    border-left: 2px solid #42495c;
+    border-right: 2px solid #42495c;
+}
+
+/* Animasi buka-tutup panel */
+.device-panel {
+    transition: transform 0.3s ease;
+}
+
+/* Panel ketika ditutup */
+.device-panel.collapsed {
+    transform: translateX(-100%);
+}
+
+/* Tombol tetap terlihat ketika panel ditutup */
+.device-panel.collapsed .device-panel-header {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    justify-content: center;
+    background: var(--navy-850);
+    border: none;
+    border-radius: 0 10px 10px 0;
+    z-index: 601;
+}
+
+/* Sembunyikan judul ketika panel ditutup */
+.device-panel.collapsed .device-panel-header span {
+    display: none;
+}
+
+/* ========================= RESPONSIVE ========================= */
+
+/* History Path Panel */
+.history-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 260px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    z-index: 1000;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    display: none;
+}
+
+.history-panel.active {
+    display: block;
+}
+
+.history-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.history-panel-header button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.history-panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.history-panel-content select,
+.history-panel-content button {
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+.history-panel-content button {
+    background: #1e3a8a;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 1100px) {
+    .stat-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .device-panel {
+        width: 280px;
+    }
+}
+
+@media (max-width: 860px) {
+    .app-shell {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        padding: 14px 16px;
+    }
+
+    .sidebar::after {
+        display: none;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        margin-left: auto;
+    }
+
+    .nav-item span {
+        display: none;
+    }
+
+    .sidebar-footer {
+        display: none;
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+
+    .map-section {
+        flex-direction: column;
+        min-height: unset;
+    }
+
+    .device-panel {
+        width: 100%;
+        max-height: 320px;
+    }
+
+    .map-wrapper {
+        min-height: 360px;
+    }
+}
